@@ -9,7 +9,15 @@ Built with AI assistance. `SPEC.md` has the requirements, `DESIGN.md` the interf
 You need Node.js 22 or newer, Docker, and free Clerk and Convex accounts.
 
 1. `npm install`
-2. In Clerk, create an application and turn on its Convex integration. Copy `.env.example` to `.env.local` and add both Clerk keys.
+2. In Clerk, create an application that asks for a first name at sign-up, and turn on its Convex integration. Copy `.env.example` to `.env.local` and add both Clerk keys. Then open Sessions, Customize session token, and set the claims to:
+
+       {
+         "aud": "convex",
+         "email": "{{user.primary_email_address}}",
+         "given_name": "{{user.first_name}}"
+       }
+
+   Convex rejects tokens without `aud`. LendLoop needs the email for notifications.
 3. Run `npx convex dev`. It adds the Convex settings to `.env.local`, then asks for `CLERK_JWT_ISSUER_DOMAIN`. Set it to your Clerk Frontend API URL, then run `npx convex dev` again and leave it running:
 
        npx convex env set CLERK_JWT_ISSUER_DOMAIN https://your-app.clerk.accounts.dev
