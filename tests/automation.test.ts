@@ -45,7 +45,7 @@ test("signatures reject a wrong secret, a changed body and an old timestamp", as
 });
 
 test("a request sends one signed webhook with only the needed fields", async () => {
-  const fetchMock = vi.fn(async (_url: string, _init: RequestInit) => new Response("ok"));
+  const fetchMock = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(async () => new Response("ok"));
   vi.stubGlobal("fetch", fetchMock);
   const { t, borrower, ask } = await setup();
   await ask(borrower, "2027-03-12", "2027-03-14");

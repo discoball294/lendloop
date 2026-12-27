@@ -55,6 +55,10 @@ export const browse = query({
       if (category && listing.category !== category) continue;
       const loans = await approvedLoans(ctx, listing._id);
       const owner = await ctx.db.get("users", listing.ownerId);
+      const pending = await ctx.db
+        .query("loans")
+        .withIndex("by_listing_status", (q) => q.eq("listingId", listing._id).eq("status", "pending"))
+        .collect();
       result.push({
         _id: listing._id,
         name: listing.name,
@@ -64,6 +68,7 @@ export const browse = query({
         available: !isOut(loans),
         booked: loans.map(({ startDate, endDate }) => ({ startDate, endDate })),
         isMine: listing.ownerId === user._id,
+        requestedByMe: pending.some((loan) => loan.borrowerId === user._id),
         lender: { _id: listing.ownerId, name: owner?.name ?? "Neighbour", trusted: owner?.trustedLender ?? false },
       });
     }

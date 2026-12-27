@@ -50,6 +50,13 @@ test("a late tool stays unavailable until it is returned", async () => {
   await ask(other, "2027-03-20", "2027-03-21");
 });
 
+test("a waiting request shows only to the person who sent it", async () => {
+  const { borrower, other, ask } = await setup();
+  await ask(borrower, "2027-03-12", "2027-03-14");
+  expect((await borrower.query(api.listings.browse, {}))[0].requestedByMe).toBe(true);
+  expect((await other.query(api.listings.browse, {}))[0].requestedByMe).toBe(false);
+});
+
 test("a decided request cannot be decided again", async () => {
   const { lender, borrower, ask } = await setup();
   const loanId = await ask(borrower, "2027-03-12", "2027-03-14");

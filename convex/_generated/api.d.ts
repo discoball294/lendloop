@@ -15,6 +15,7 @@ import type * as lib_rules from "../lib/rules.js";
 import type * as lib_signature from "../lib/signature.js";
 import type * as listings from "../listings.js";
 import type * as loans from "../loans.js";
+import type * as seed from "../seed.js";
 import type * as users from "../users.js";
 
 import type {
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   "lib/signature": typeof lib_signature;
   listings: typeof listings;
   loans: typeof loans;
+  seed: typeof seed;
   users: typeof users;
 }>;
 
